@@ -10,8 +10,9 @@ class Settings(BaseSettings):
     DATABASE_URL: str
 
     model_config = SettingsConfigDict(
-        case_sensitive=True
-    )
+    env_file=".env",
+    case_sensitive=True
+)
 
 
 settings = Settings()
