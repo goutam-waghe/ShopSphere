@@ -1,7 +1,8 @@
 from fastapi import FastAPI
 from app.core.database import check_db_connection
 from contextlib import asynccontextmanager
-from router import users
+from app.router import users,auth
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -21,6 +22,8 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Ecommerce API" , lifespan=lifespan)
+
+app.include_router(auth.router)
 
 # Register routers
 app.include_router(
